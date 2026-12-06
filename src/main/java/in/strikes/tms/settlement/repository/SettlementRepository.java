@@ -7,6 +7,8 @@ import java.util.List;
 
 public interface SettlementRepository extends JpaRepository<Settlement, Long> {
 
+    List<Settlement> findByTripId(Long tripId);
+
     List<Settlement> findByTripIdOrderBySettleAtDesc(Long tripId);
 
     List<Settlement> findByTripIdAndPayerId(Long tripId, Long payerId);
