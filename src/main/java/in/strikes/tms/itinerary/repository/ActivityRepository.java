@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface ActivityRepository extends JpaRepository<Activity, Long> {
 
-    List<Activity> findByItineraryIsOrderByDisplayOrderAsc(Long itineraryId);
+    List<Activity> findByItineraryIdOrderByDisplayOrderAsc(Long itineraryId);
 
     List<Activity> findByItineraryTripOrderByDisplayOrderAsc(Long tripId);
 
