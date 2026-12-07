@@ -14,4 +14,6 @@ public interface ItineraryRepository extends JpaRepository<Itinerary, Long> {
     Optional<Itinerary> findByTripIdAndItineraryDate(Long tripId, LocalDate itineraryDate);
 
     Boolean existsByTripIdAndItineraryDate(Long tripId, LocalDate itineraryDate);
+
+    Boolean existsByTripIdAndItineraryDateAndIdNot(Long tripId, LocalDate itineraryDate, Long id);
 }

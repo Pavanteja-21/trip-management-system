@@ -10,5 +10,5 @@ public record UpdateItineraryRequest(
         LocalDate date,
 
         @Size(max = 1000)
-        String note
+        String notes
 ) {}
