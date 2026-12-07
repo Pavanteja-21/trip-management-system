@@ -71,6 +71,18 @@ public class ItineraryService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public ItineraryResponse getItinerary(Long tripId, Long itineraryId, String authenticatedEmail) {
+        User user = getUser(authenticatedEmail);
+        Trip trip = getTrip(tripId);
+
+        requireTripAccess(trip, user);
+
+        Itinerary itinerary = getItineraryForTrip(tripId, itineraryId);
+
+        return toItineraryResponse(itinerary);
+    }
+
 
     public ItineraryResponse updateItinerary(Long tripId,
                                              Long itineraryId,
@@ -107,7 +119,7 @@ public class ItineraryService {
     public ActivityResponse createActivity(Long tripId,
                                            Long itineraryId,
                                            String authenticatedEmail,
-                                           CreateActivityRequest request) throws  AccessDeniedException {
+                                           CreateActivityRequest request) {
 
         User user = getUser(authenticatedEmail);
         Trip trip = getTrip(tripId);
