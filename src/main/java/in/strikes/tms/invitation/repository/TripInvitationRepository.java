@@ -15,5 +15,7 @@ public interface TripInvitationRepository extends JpaRepository<TripInvitation, 
 
     Optional<TripInvitation> findByIdAndInviteeEmailIgnoreCase(Long id, String inviteeEmail);
 
-    Boolean existsByTripIdAndInviteeEmailIgnoreCaseAndStatus(Long tripId, String inviteeEmail, InvitationStatus status);
+    Optional<TripInvitation> findByTokenHash(String tokenHash);
+
+    Boolean existsByTrip_IdAndInviteeEmailIgnoreCaseAndStatus(Long tripId, String inviteeEmail, InvitationStatus status);
 }

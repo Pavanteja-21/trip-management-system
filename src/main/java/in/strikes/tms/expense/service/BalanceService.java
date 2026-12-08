@@ -28,7 +28,7 @@ public class BalanceService {
 
     @Transactional(readOnly = true)
     public List<MemberBalanceResponse> getBalances(Long tripId) {
-        List<TripMember> members = tripMemberRepository.findByTripId(tripId);
+        List<TripMember> members = tripMemberRepository.findByTrip_Id(tripId);
         List<Expense> expenses = expenseRepository.findByTripIdOrderByExpenseDateDesc(tripId);
         List<Settlement> settlements = settlementRepository.findByTripIdOrderBySettleAtDesc(tripId);
 

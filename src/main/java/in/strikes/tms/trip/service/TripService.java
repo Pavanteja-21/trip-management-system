@@ -59,7 +59,7 @@ public class TripService {
     public List<TripResponse> getMyTrips(String authenticatedEmail) {
         User user = getUserByEmail(authenticatedEmail);
 
-        List<TripMember> memberships = tripMemberRepository.findByUserId(user.getId());
+        List<TripMember> memberships = tripMemberRepository.findByUser_Id(user.getId());
 
         return memberships.stream()
                 .map(TripMember::getTrip)
@@ -104,7 +104,7 @@ public class TripService {
 
         requireOwnership(trip, user);
 
-        tripMemberRepository.deleteAll(tripMemberRepository.findByTripId(tripId));
+        tripMemberRepository.deleteAll(tripMemberRepository.findByTrip_Id(tripId));
 
         tripRepository.delete(trip);
     }
@@ -117,7 +117,7 @@ public class TripService {
 
         requiredMembership(tripId, user.getId());
 
-        return tripMemberRepository.findByTripId(tripId)
+        return tripMemberRepository.findByTrip_Id(tripId)
                 .stream()
                 .map(this::toMemberResponse)
                 .toList();
@@ -134,7 +134,7 @@ public class TripService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Owner role cannot be assigned through this endpoint");
         }
 
-        TripMember target = tripMemberRepository.findByTripIdAndUserId(tripId, targetUserId)
+        TripMember target = tripMemberRepository.findByTrip_IdAndUser_Id(tripId, targetUserId)
                 .orElseThrow(() -> new ResourceNotFoundException("Trip member not found"));
 
         if(target.getRole() == TripMemberRole.OWNER) {
@@ -155,7 +155,7 @@ public class TripService {
 
         requireOwnership(trip, actor);
 
-        TripMember target = tripMemberRepository.findByTripIdAndUserId(tripId, targetUserId)
+        TripMember target = tripMemberRepository.findByTrip_IdAndUser_Id(tripId, targetUserId)
                 .orElseThrow(() -> new ResourceNotFoundException("Trip member not found"));
 
         if(target.getRole() == TripMemberRole.OWNER) {
@@ -176,7 +176,7 @@ public class TripService {
     }
 
     private void requiredMembership(Long tripId, Long userId) {
-        if(!tripMemberRepository.existsByTripIdAndUserId(tripId, userId)) {
+        if(!tripMemberRepository.existsByTrip_IdAndUser_Id(tripId, userId)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not a member of this trip");
         }
     }

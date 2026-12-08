@@ -34,7 +34,7 @@ public class ExpenseService {
         Trip trip = tripRepository.findById(tripId)
                 .orElseThrow(() -> new IllegalArgumentException("Trip not found"));
 
-        if(!tripMemberRepository.existsByTripIdAndUserId(tripId, paidByUserId)) {
+        if(!tripMemberRepository.existsByTrip_IdAndUser_Id(tripId, paidByUserId)) {
             throw new IllegalArgumentException("Payment user is not a trip member");
         }
 
@@ -50,7 +50,7 @@ public class ExpenseService {
                 throw new IllegalArgumentException("Duplicate user in expense splits");
             }
 
-            if(!tripMemberRepository.existsByTripIdAndUserId(tripId, split.userId())) {
+            if(!tripMemberRepository.existsByTrip_IdAndUser_Id(tripId, split.userId())) {
                 throw new IllegalArgumentException("Split user is not a trip member");
             }
 

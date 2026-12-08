@@ -44,7 +44,7 @@ public class ExpenseController {
     ) {
         User currentUser = getCurrentUser(authentication);
 
-        if(!tripMemberRepository.existsByTripIdAndUserId(tripId, currentUser.getId())) {
+        if(!tripMemberRepository.existsByTrip_IdAndUser_Id(tripId, currentUser.getId())) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 

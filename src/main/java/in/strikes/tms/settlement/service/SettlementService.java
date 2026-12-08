@@ -31,11 +31,11 @@ public class SettlementService {
         Trip trip = tripRepository.findById(tripId)
                 .orElseThrow(() -> new IllegalArgumentException("Trip not found"));
 
-        if(!tripMemberRepository.existsByTripIdAndUserId(tripId, payerId)) {
+        if(!tripMemberRepository.existsByTrip_IdAndUser_Id(tripId, payerId)) {
             throw new IllegalArgumentException("Payer is not a member of this trip");
         }
 
-        if(!tripMemberRepository.existsByTripIdAndUserId(tripId, request.payeeId())) {
+        if(!tripMemberRepository.existsByTrip_IdAndUser_Id(tripId, request.payeeId())) {
             throw new IllegalArgumentException("Payee is not a member of this trip");
         }
 

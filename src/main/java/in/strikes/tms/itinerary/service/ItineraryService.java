@@ -247,7 +247,7 @@ public class ItineraryService {
             return true;
         }
 
-        return tripMemberRepository.existsByTripIdAndUserId(trip.getId(), user.getId());
+        return tripMemberRepository.existsByTrip_IdAndUser_Id(trip.getId(), user.getId());
     }
 
     private boolean canEditTrip(Trip trip, User user) {
@@ -255,7 +255,7 @@ public class ItineraryService {
             return true;
         }
 
-        return tripMemberRepository.existsByTripIdAndUserId(trip.getId(), user.getId());
+        return tripMemberRepository.existsByTrip_IdAndUser_Id(trip.getId(), user.getId());
     }
 
     private ItineraryResponse toItineraryResponse(Itinerary itinerary) {
