@@ -1,0 +1,30 @@
+package in.strikes.tms.invitation.service;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class InvitationEmailService {
+
+    private final JavaMailSender mailSender;
+    private final String mailUsername;
+    private final String baseUrl;
+
+    public void sendInvitation(String inviteeEmail, String tripTile, String rawToken) {
+        String invitationUrl = baseUrl + "/invitations/accept?token="+rawToken;
+
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setFrom(mailUsername);
+        message.setTo(inviteeEmail);
+        message.setSubject("Trip Management: Trip Invitation");
+        message.setText("You have been invited to join the trip: " + tripTile + "\n\n" +
+                "Open the following link to review and accept " + "the invitation:\n " + invitationUrl + "\n\n" +
+                "This invitation expires after 48 hours" + "\n\n" +
+                "If you were not accepted the invitation." + "you can ignore this email");
+
+        mailSender.send(message);
+    }
+}
