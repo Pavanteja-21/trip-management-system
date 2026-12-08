@@ -133,6 +133,7 @@ public class ItineraryService {
         activity.setItinerary(itinerary);
         activity.setTitle(request.title());
         activity.setDescription(request.description());
+        activity.setLocation(request.location());
         activity.setStartTime(request.startTime());
         activity.setEndTime(request.endTime());
         activity.setEstimatedCost(request.estimatedCost());
@@ -174,6 +175,7 @@ public class ItineraryService {
 
         activity.setTitle(request.title());
         activity.setDescription(request.description());
+        activity.setLocation(request.location());
         activity.setStartTime(request.startTime());
         activity.setEndTime(request.endTime());
         activity.setEstimatedCost(request.estimatedCost());
