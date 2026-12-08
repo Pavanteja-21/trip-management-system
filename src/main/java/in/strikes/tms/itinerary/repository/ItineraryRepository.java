@@ -9,11 +9,11 @@ import java.util.Optional;
 
 public interface ItineraryRepository extends JpaRepository<Itinerary, Long> {
 
-    List<Itinerary> findByTripOrderByItineraryDateAsc(Long tripId);
+    List<Itinerary> findByTrip_IdOrderByItineraryDateAsc(Long tripId);
 
-    Optional<Itinerary> findByTripIdAndItineraryDate(Long tripId, LocalDate itineraryDate);
+    Optional<Itinerary> findByTrip_IdAndItineraryDate(Long tripId, LocalDate itineraryDate);
 
-    Boolean existsByTripIdAndItineraryDate(Long tripId, LocalDate itineraryDate);
+    Boolean existsByTrip_IdAndItineraryDate(Long tripId, LocalDate itineraryDate);
 
-    Boolean existsByTripIdAndItineraryDateAndIdNot(Long tripId, LocalDate itineraryDate, Long id);
+    Boolean existsByTrip_IdAndItineraryDateAndIdNot(Long tripId, LocalDate itineraryDate, Long id);
 }

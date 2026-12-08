@@ -16,7 +16,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.nio.file.AccessDeniedException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
@@ -44,7 +43,7 @@ public class ItineraryService {
 
         LocalDate date = request.date();
 
-        if(itineraryRepository.existsByTripIdAndItineraryDate(tripId, date)) {
+        if(itineraryRepository.existsByTrip_IdAndItineraryDate(tripId, date)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "An itinerary already exists for this date");
         }
 
@@ -65,7 +64,7 @@ public class ItineraryService {
 
         requireTripAccess(trip, user);
 
-        return itineraryRepository.findByTripOrderByItineraryDateAsc(tripId)
+        return itineraryRepository.findByTrip_IdOrderByItineraryDateAsc(tripId)
                 .stream()
                 .map(this::toItineraryResponse)
                 .toList();
@@ -95,7 +94,7 @@ public class ItineraryService {
 
         Itinerary itinerary = getItineraryForTrip(tripId, itineraryId);
 
-        if(itineraryRepository.existsByTripIdAndItineraryDateAndIdNot(tripId, request.date(), itineraryId)) {
+        if(itineraryRepository.existsByTrip_IdAndItineraryDateAndIdNot(tripId, request.date(), itineraryId)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "An itinerary already exists for this date");
         }
 
