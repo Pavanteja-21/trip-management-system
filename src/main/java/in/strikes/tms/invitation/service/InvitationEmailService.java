@@ -1,6 +1,7 @@
 package in.strikes.tms.invitation.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
@@ -10,8 +11,12 @@ import org.springframework.stereotype.Service;
 public class InvitationEmailService {
 
     private final JavaMailSender mailSender;
-    private final String mailUsername;
-    private final String baseUrl;
+
+    @Value("${spring.mail.username}")
+    private String mailUsername;
+
+    @Value("${app.invitation.base-url}")
+    private String baseUrl;
 
     public void sendInvitation(String inviteeEmail, String tripTile, String rawToken) {
         String invitationUrl = baseUrl + "/invitations/accept?token="+rawToken;
