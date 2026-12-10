@@ -37,8 +37,9 @@ public class TripInvitationService {
     private final UserRepository userRepository;
     private final InvitationEmailService emailService;
 
-    @Value("${pp.invitation.expiration-hours:48}")
-    private final int EXPIRATION_HOURS;
+    @Value("${app.invitation.expiration-hours:48}")
+    private int expirationHours;
+
     private final SecureRandom secureRandom = new SecureRandom();
 
     @Transactional
@@ -82,7 +83,7 @@ public class TripInvitationService {
         invitation.setInviteeEmail(inviteeEmail);
         invitation.setProposedRole(request.role());
         invitation.setStatus(InvitationStatus.PENDING);
-        invitation.setExpiresAt(LocalDateTime.now().plusHours(EXPIRATION_HOURS));
+        invitation.setExpiresAt(LocalDateTime.now().plusHours(expirationHours));
         invitation.setTokenHash(hashToken(rawToken));
 
         TripInvitation savedInvitation = tripInvitationRepository.save(invitation);
