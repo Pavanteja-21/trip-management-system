@@ -1,5 +1,5 @@
 CREATE TABLE documents(
-    id BIGINT NOT NULL,
+    id BIGINT NOT NULL AUTO_INCREMENT,
     trip_id BIGINT NOT NULL ,
     uploaded_by_id BIGINT NOT NULL ,
     original_filename VARCHAR(255) NOT NULL ,
