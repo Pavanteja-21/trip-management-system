@@ -64,7 +64,7 @@ public class UserService {
         String email = request.email().trim();
 
         userRepository.findByEmail(email)
-                .filter(existingUser -> existingUser.getId().equals(user.getId()))
+                .filter(existingUser -> !existingUser.getId().equals(user.getId()))
                 .ifPresent(existingUser ->{
                     throw new ResponseStatusException(HttpStatus.CONFLICT, "Email is already registered");
                 });
