@@ -28,7 +28,7 @@ public class TripDocumentController {
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(documentService.upload(tripId, file, getEmail(authentication));
+                .body(documentService.upload(tripId, file, getEmail(authentication)));
     }
 
     @GetMapping
