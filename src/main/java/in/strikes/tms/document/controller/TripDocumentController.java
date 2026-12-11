@@ -1,4 +1,62 @@
 package in.strikes.tms.document.controller;
 
+import in.strikes.tms.document.dto.DocumentDownload;
+import in.strikes.tms.document.dto.DocumentResponse;
+import in.strikes.tms.document.service.TripDocumentService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.Resource;
+import org.springframework.http.*;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api/trips/{tripId}/documents")
 public class TripDocumentController {
+
+    private final TripDocumentService documentService;
+
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<DocumentResponse> upload(@PathVariable Long tripId,
+                                                   @RequestParam("file") MultipartFile file,
+                                                   Authentication authentication) {
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(documentService.upload(tripId, file, getEmail(authentication));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<DocumentResponse>> list(@PathVariable Long tripId, Authentication authentication) {
+        return ResponseEntity.ok(documentService.list(tripId, getEmail(authentication)));
+    }
+
+    @GetMapping("/{documentId}/download")
+    public ResponseEntity<Resource> download(@PathVariable Long tripId,
+                                             @PathVariable Long documentId,
+                                             Authentication authentication) {
+        DocumentDownload download = documentService.documentDownload(tripId, documentId, getEmail(authentication));
+
+        ContentDisposition disposition = ContentDisposition.attachment()
+                .filename(download.originalFileName(), StandardCharsets.UTF_8)
+                .build();
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(download.contentType()))
+                .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
+                .body(download.resource());
+    }
+
+    private  String getEmail(Authentication authentication) {
+        if(authentication == null || !authentication.isAuthenticated()) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication is required");
+        }
+
+        return authentication.getName();
+    }
 }
