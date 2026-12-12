@@ -52,6 +52,14 @@ public class TripDocumentController {
                 .body(download.resource());
     }
 
+    @DeleteMapping("/{documentId}")
+    public ResponseEntity<Void> delete(@PathVariable Long tripId,
+                                       @PathVariable Long documentId,
+                                       Authentication authentication) {
+        documentService.delete(tripId, documentId, getEmail(authentication));
+        return ResponseEntity.noContent().build();
+    }
+
     private  String getEmail(Authentication authentication) {
         if(authentication == null || !authentication.isAuthenticated()) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication is required");
