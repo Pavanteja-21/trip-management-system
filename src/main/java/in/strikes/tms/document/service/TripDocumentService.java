@@ -58,9 +58,9 @@ public class TripDocumentService {
             throw new ResponseStatusException(HttpStatus.CONTENT_TOO_LARGE, "File exceeds the allowed size");
         }
 
-        String containType = file.getContentType();
+        String contentType = file.getContentType();
 
-        if(containType == null || !ALLOWED_TYPES.contains(containType)) {
+        if(contentType == null || !ALLOWED_TYPES.contains(contentType)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported file type");
         }
 
@@ -78,7 +78,7 @@ public class TripDocumentService {
             document.setUploadedBy(user);
             document.setOriginalFilename(originalName.substring(Math.max(0, originalName.lastIndexOf("/") + 1)));
             document.setStorageKey(storageKey);
-            document.setContentType(containType);
+            document.setContentType(contentType);
             document.setFileSize(file.getSize());
 
             return toResponse(documentRepository.save(document));
