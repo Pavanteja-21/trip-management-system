@@ -4,7 +4,7 @@ CREATE TABLE documents(
     uploaded_by_id BIGINT NOT NULL ,
     original_filename VARCHAR(255) NOT NULL ,
     storage_key VARCHAR(100) NOT NULL ,
-    contain_type VARCHAR(150) NOT NULL ,
+    content_type VARCHAR(150) NOT NULL ,
     file_size BIGINT NOT NULL ,
     created_at DATETIME(6) NOT NULL,
     updated_at DATETIME(6) NOT NULL,
