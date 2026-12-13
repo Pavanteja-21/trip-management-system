@@ -5,6 +5,8 @@ import in.strikes.tms.invitation.dto.InviteMemberRequest;
 import in.strikes.tms.invitation.entity.InvitationStatus;
 import in.strikes.tms.invitation.entity.TripInvitation;
 import in.strikes.tms.invitation.repository.TripInvitationRepository;
+import in.strikes.tms.notification.entity.NotificationType;
+import in.strikes.tms.notification.service.TripNotificationService;
 import in.strikes.tms.trip.entity.Trip;
 import in.strikes.tms.trip.entity.TripMember;
 import in.strikes.tms.trip.entity.TripMemberRole;
@@ -36,6 +38,7 @@ public class TripInvitationService {
     private final TripMemberRepository tripMemberRepository;
     private final UserRepository userRepository;
     private final InvitationEmailService emailService;
+    private final TripNotificationService notificationService;
 
     @Value("${app.invitation.expiration-hours:48}")
     private int expirationHours;
@@ -90,6 +93,16 @@ public class TripInvitationService {
 
         emailService.sendInvitation(inviteeEmail, trip.getTitle(), rawToken);
 
+        if(existingUser != null) {
+            notificationService.createNotification(
+                    existingUser,
+                    trip,
+                    NotificationType.INVITATION_RECEIVED,
+                    "New trip invitation",
+                    "You have been invited to join the trip: " + trip.getTitle()
+            );
+        }
+
         return toResponse(savedInvitation);
     }
 
@@ -118,6 +131,14 @@ public class TripInvitationService {
 
         TripInvitation savedInvitation = tripInvitationRepository.save(invitation);
 
+        notificationService.createNotification(
+                trip.getOwner(),
+                trip,
+                NotificationType.INVITATION_ACCEPTED,
+                "Invitation accepted",
+                user.getFullName() + " accepted the invitation for trip: " + trip.getTitle()
+        );
+
         return toResponse(savedInvitation);
     }
 
@@ -130,7 +151,17 @@ public class TripInvitationService {
 
         invitation.setStatus(InvitationStatus.REJECTED);
 
+        Trip trip = invitation.getTrip();
+
         TripInvitation savedInvitation = tripInvitationRepository.save(invitation);
+
+        notificationService.createNotification(
+                trip.getOwner(),
+                trip,
+                NotificationType.INVITATION_REJECTED,
+                "Invitation declined",
+                user.getFullName() + " declined the invitation for trip: " + trip.getTitle()
+        );
 
         return toResponse(savedInvitation);
     }
