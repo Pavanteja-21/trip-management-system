@@ -13,7 +13,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Notification extends BaseEntity {
+public class TripNotification extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -37,5 +37,5 @@ public class Notification extends BaseEntity {
     private String message;
 
     @Column(name = "is_read", nullable = false)
-    private Boolean read = false;
+    private boolean read = false;
 }
