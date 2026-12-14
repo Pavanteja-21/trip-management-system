@@ -43,7 +43,16 @@ public class SecurityConfig {
                                         "/error",
                                         "/v3/api-docs/**",
                                         "/swagger-ui/**",
-                                        "/swagger-ui.html").permitAll()
+                                        "/swagger-ui.html",
+                                        "/actuator/health",
+                                        "/actuator/health/**",
+                                        "/actuator/prometheus")
+                                .permitAll()
+                                .requestMatchers(
+                                        "/actuator/info",
+                                        "/actuator/metrics",
+                                        "/actuator/metrics/**"
+                                ).hasRole("ADMIN")
                                 .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
