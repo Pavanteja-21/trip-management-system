@@ -94,7 +94,7 @@ public class ItineraryController {
                                                @PathVariable Long activityId,
                                                Authentication authentication) {
 
-        itineraryService.deleteItinerary(tripId, activityId, authentication.getName());
+        itineraryService.deleteActivity(tripId, itineraryId, activityId, authentication.getName());
         return ResponseEntity.noContent().build();
     }
 }
